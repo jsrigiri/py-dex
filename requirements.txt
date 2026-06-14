@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+web3
+python-dotenv
+pydantic
+streamlit
+plotly
+pandas
+requests
+pytest

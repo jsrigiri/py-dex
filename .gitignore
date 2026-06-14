@@ -1,0 +1,149 @@
+# ----------------------------
+
+# Python
+
+# ----------------------------
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+
+.venv/
+venv/
+env/
+
+# Python tooling
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+
+.ipynb_checkpoints/
+
+# ----------------------------
+
+# Environment Variables
+
+# ----------------------------
+
+.env
+.env.*
+!.env.example
+
+# ----------------------------
+
+# Streamlit
+
+# ----------------------------
+
+.streamlit/secrets.toml
+
+# ----------------------------
+
+# Logs
+
+# ----------------------------
+
+*.log
+
+# ----------------------------
+
+# Node / Hardhat
+
+# ----------------------------
+
+node_modules/
+
+# Hardhat build artifacts
+
+artifacts/
+cache/
+typechain-types/
+
+# Distribution
+
+dist/
+bundle/
+
+# Coverage
+
+coverage/
+
+# Gas reports
+
+.gas-snapshot
+
+# Foundry / snapshots
+
+snapshots/
+
+# ----------------------------
+
+# OS Files
+
+# ----------------------------
+
+.DS_Store
+Thumbs.db
+
+# ----------------------------
+
+# IDE
+
+# ----------------------------
+
+.vscode/
+.idea/
+
+# ----------------------------
+
+# Local blockchain data
+
+# ----------------------------
+
+hardhat-node-data/
+
+# ----------------------------
+
+# Generated files
+
+# ----------------------------
+
+*.tmp
+*.bak
+*.swp
+
+# ----------------------------
+
+# Optional local outputs
+
+# ----------------------------
+
+dashboard_exports/
+reports/
+
+# ----------------------------
+
+# Keep screenshots
+
+# ----------------------------
+
+!assets/
+!assets/*.png
+!assets/*.jpg
+!assets/*.jpeg
+
+# ----------------------------
+
+# Keep documentation
+
+# ----------------------------
+
+!README.md
+!architecture.md
