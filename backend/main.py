@@ -814,7 +814,10 @@ def analytics_mev_simulator(
             "profitable_after_gas": net_profit > 0,
         }
 
-    attacker_sizes = [1, 5, 10, 25, 50, 100, 150, 250, 500]
+    attacker_sizes = [
+        1, 2, 5, 10, 15, 20, 25, 35, 50, 75,
+        100, 125, 150, 200, 250, 300, 400, 500
+    ]
     simulations = [simulate(size) for size in attacker_sizes]
 
     best = max(simulations, key=lambda x: x["net_profit"])
@@ -838,7 +841,10 @@ def analytics_mev_heatmap(
     gas_cost: float = Query(0.05),
 ):
     victim_sizes = [10, 25, 50, 100, 250, 500]
-    attacker_sizes = [1, 5, 10, 25, 50, 100, 250]
+    attacker_sizes = [
+        1, 2, 5, 10, 15, 20, 25, 35, 50, 75,
+        100, 125, 150, 200, 250, 300, 400, 500
+    ]
 
     rows = []
 
@@ -870,5 +876,194 @@ def analytics_mev_heatmap(
         "attacker_sizes": attacker_sizes,
         "best": best,
         "rows": rows,
+    }
+
+@app.get("/analytics/route-heatmap")
+def analytics_route_heatmap(amount_in: float = Query(10.0)):
+    tokens = ["TokenA", "TokenB", "TokenC", "TokenD"]
+    rows = []
+
+    for input_token in tokens:
+        for output_token in tokens:
+            if input_token == output_token:
+                continue
+
+            route = analytics_route_optimizer(
+                input_token=input_token,
+                output_token=output_token,
+                amount_in=amount_in,
+            )
+
+            rows.append({
+                "input_token": input_token,
+                "output_token": output_token,
+                "amount_in": amount_in,
+                "best_route": route.get("best_route"),
+                "best_amount_out": route.get("best_amount_out", 0),
+                "best_hop_count": route.get("best_hop_count", 0),
+            })
+
+    best = max(rows, key=lambda x: x["best_amount_out"]) if rows else None
+
+    return {
+        "amount_in": amount_in,
+        "best": best,
+        "rows": rows,
+    }
+
+@app.get("/analytics/cross-pool-mev")
+def analytics_cross_pool_mev(
+    input_token: str = Query("TokenA"),
+    output_token: str = Query("TokenD"),
+    victim_amount: float = Query(100.0),
+    attacker_amount: float = Query(25.0),
+    gas_cost: float = Query(0.05),
+):
+    route = analytics_route_optimizer(
+        input_token=input_token,
+        output_token=output_token,
+        amount_in=victim_amount,
+    )
+
+    if not route.get("routes"):
+        return {
+            "error": True,
+            "detail": "No route found",
+        }
+
+    best_route_name = route["best_route"]
+    best_route = None
+
+    for candidate in route["routes"]:
+        if candidate["name"] == best_route_name:
+            best_route = candidate
+            break
+
+    if best_route is None:
+        return {
+            "error": True,
+            "detail": "Best route not found",
+        }
+
+    pools_used = best_route["hops"]
+
+    if len(pools_used) < 2:
+        return {
+            "error": True,
+            "detail": "Cross-pool MEV requires at least two pools",
+            "best_route": best_route_name,
+            "pools_used": pools_used,
+        }
+
+    first_pool = pools_used[0]
+
+    # Estimate MEV on first pool of the route.
+    first_pool_mev = analytics_mev_simulator(
+        pool=first_pool,
+        victim_input_token=input_token,
+        victim_amount=victim_amount,
+        gas_cost=gas_cost,
+    )
+
+    simulations = first_pool_mev.get("simulations", [])
+
+    closest = min(
+        simulations,
+        key=lambda x: abs(x["attacker_amount"] - attacker_amount),
+    )
+
+    baseline_route = analytics_route_optimizer(
+        input_token=input_token,
+        output_token=output_token,
+        amount_in=victim_amount,
+    )
+
+    impacted_route = analytics_route_optimizer(
+        input_token=input_token,
+        output_token=output_token,
+        amount_in=max(victim_amount - closest["victim_loss"], 0.000001),
+    )
+
+    baseline_output = baseline_route.get("best_amount_out", 0)
+    impacted_output = impacted_route.get("best_amount_out", 0)
+
+    route_impact = baseline_output - impacted_output
+    route_impact_pct = (
+        (route_impact / baseline_output) * 100
+        if baseline_output > 0
+        else 0
+    )
+
+    return {
+        "input_token": input_token,
+        "output_token": output_token,
+        "victim_amount": victim_amount,
+        "attacker_amount_requested": attacker_amount,
+        "attacker_amount_used": closest["attacker_amount"],
+        "gas_cost": gas_cost,
+        "best_route": best_route_name,
+        "pools_used": pools_used,
+        "first_pool_mev": closest,
+        "baseline_route_output": baseline_output,
+        "impacted_route_output": impacted_output,
+        "route_impact": route_impact,
+        "route_impact_pct": route_impact_pct,
+        "estimated_cross_pool_profit": closest["net_profit"],
+        "profitable_after_costs": closest["profitable_after_gas"],
+        "notes": "Educational approximation. This estimates route-level impact by applying first-pool MEV impact to a multi-pool route.",
+    }
+
+@app.get("/analytics/jit-liquidity")
+def analytics_jit_liquidity(
+    pool: str = Query("PoolAB"),
+    trader_input_token: str = Query("TokenA"),
+    trader_amount: float = Query(100.0),
+    jit_liquidity: float = Query(250.0),
+):
+    contracts = load_contracts()
+    pool_data = pools()[pool]
+
+    reserve0 = pool_data["reserve0"]
+    reserve1 = pool_data["reserve1"]
+
+    token0_address = Web3.to_checksum_address(pool_data["token0"])
+    input_address = Web3.to_checksum_address(contracts[trader_input_token])
+
+    is_token0_input = input_address == token0_address
+
+    reserve_in = reserve0 if is_token0_input else reserve1
+    reserve_out = reserve1 if is_token0_input else reserve0
+
+    fee_rate = 0.003
+
+    # Add balanced JIT liquidity to both sides.
+    jit_reserve_in = jit_liquidity
+    jit_reserve_out = jit_liquidity
+
+    total_reserve_in_after_jit = reserve_in + jit_reserve_in
+    total_reserve_out_after_jit = reserve_out + jit_reserve_out
+
+    # JIT LP share of the active pool after adding liquidity.
+    jit_share = jit_reserve_in / total_reserve_in_after_jit if total_reserve_in_after_jit > 0 else 0
+
+    # Trader fee generated by the swap.
+    total_fee = trader_amount * fee_rate
+    jit_fee_earned = total_fee * jit_share
+
+    capital_required = jit_reserve_in + jit_reserve_out
+    return_on_capital_pct = (jit_fee_earned / capital_required) * 100 if capital_required > 0 else 0
+
+    return {
+        "pool": pool,
+        "trader_input_token": trader_input_token,
+        "trader_amount": trader_amount,
+        "jit_liquidity_per_side": jit_liquidity,
+        "capital_required": capital_required,
+        "fee_rate": fee_rate,
+        "total_fee_generated": total_fee,
+        "jit_liquidity_share": jit_share,
+        "jit_fee_earned": jit_fee_earned,
+        "return_on_capital_pct": return_on_capital_pct,
+        "notes": "Educational JIT liquidity model. It estimates temporary LP fee capture and does not model gas, LP inventory risk, or adverse selection.",
     }
 

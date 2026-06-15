@@ -15,48 +15,48 @@ getContractFactory(name: 'PoolFactory', signerOrOptions?: ethers.Signer | Factor
 getContractFactory(name: 'ConstantProductPool', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.ConstantProductPool__factory>
 getContractFactory(name: 'ConstantSumPool', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.ConstantSumPool__factory>
 getContractFactory(name: 'HybridPool', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.HybridPool__factory>
+getContractFactory(name: 'IPool', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IPool__factory>
+getContractFactory(name: 'Router', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.Router__factory>
 getContractFactory(name: 'TokenA', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.TokenA__factory>
 getContractFactory(name: 'TokenC', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.TokenC__factory>
 getContractFactory(name: 'TokenB', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.TokenB__factory>
 getContractFactory(name: 'TokenD', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.TokenD__factory>
-getContractFactory(name: 'IPool', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IPool__factory>
-getContractFactory(name: 'Router', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.Router__factory>
 
   getContractAt(name: 'Counter', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.Counter>
 getContractAt(name: 'PoolFactory', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PoolFactory>
 getContractAt(name: 'ConstantProductPool', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.ConstantProductPool>
 getContractAt(name: 'ConstantSumPool', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.ConstantSumPool>
 getContractAt(name: 'HybridPool', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.HybridPool>
+getContractAt(name: 'IPool', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IPool>
+getContractAt(name: 'Router', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.Router>
 getContractAt(name: 'TokenA', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.TokenA>
 getContractAt(name: 'TokenC', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.TokenC>
 getContractAt(name: 'TokenB', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.TokenB>
 getContractAt(name: 'TokenD', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.TokenD>
-getContractAt(name: 'IPool', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IPool>
-getContractAt(name: 'Router', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.Router>
 
   deployContract(name: 'Counter', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Counter>
 deployContract(name: 'PoolFactory', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PoolFactory>
 deployContract(name: 'ConstantProductPool', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ConstantProductPool>
 deployContract(name: 'ConstantSumPool', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ConstantSumPool>
 deployContract(name: 'HybridPool', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.HybridPool>
+deployContract(name: 'IPool', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IPool>
+deployContract(name: 'Router', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Router>
 deployContract(name: 'TokenA', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenA>
 deployContract(name: 'TokenC', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenC>
 deployContract(name: 'TokenB', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenB>
 deployContract(name: 'TokenD', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenD>
-deployContract(name: 'IPool', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IPool>
-deployContract(name: 'Router', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Router>
 
   deployContract(name: 'Counter', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Counter>
 deployContract(name: 'PoolFactory', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PoolFactory>
 deployContract(name: 'ConstantProductPool', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ConstantProductPool>
 deployContract(name: 'ConstantSumPool', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ConstantSumPool>
 deployContract(name: 'HybridPool', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.HybridPool>
+deployContract(name: 'IPool', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IPool>
+deployContract(name: 'Router', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Router>
 deployContract(name: 'TokenA', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenA>
 deployContract(name: 'TokenC', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenC>
 deployContract(name: 'TokenB', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenB>
 deployContract(name: 'TokenD', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.TokenD>
-deployContract(name: 'IPool', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IPool>
-deployContract(name: 'Router', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.Router>
 
     // default types
     getContractFactory(
